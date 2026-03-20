@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="vetor.css"> 
+    <title>Cadastro de Vendas</title>
+
+    <style>
+        .form-linha {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        input {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .btn-adicionar {
+            height: 40px;
+            padding: 0 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Cadastro de Vendas</h1>
+        
+        <!-- Formulário -->
+        <div class="form-linha">
+            
+            <div class="form-group">
+                <label>Nome do vendedor:</label>
+                <input type="text" id="vendedor" placeholder="Ex: Maria">
+            </div>
+
+            <div class="form-group">
+                <label>Valor da venda:</label>
+                <input type="number" id="valor" placeholder="Ex: 100" step="any">
+            </div>
+
+            <button class="btn-adicionar" onclick="cadastrarVenda()">Cadastrar</button>
+
+        </div>
+
+        <!-- Tabela -->
+        <div class="lista-container">
+            <div class="lista-titulo">📋 Lista de Vendas:</div>
+
+            <table border="1" width="100%">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Vendedor</th>
+                        <th>Valor</th>
+                        <th>Desconto</th>
+                        <th>Valor Final</th>
+                        <th>Data</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela">
+                    <tr>
+                        <td colspan="7">Nenhuma venda cadastrada</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="vetor.js"></script>
+</body>
+</html>
